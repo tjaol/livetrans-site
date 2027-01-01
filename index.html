@@ -3,83 +3,209 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LiveTrans：把英文网页就地翻译成中文的 Chrome 扩展</title><meta name="description" content="按一下快捷键，英文网页就地变成中文，链接和排版不变。免费使用，高级版 £5.99 一次买断。">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="icon.png"><link rel="preload" href="head.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="index.html"><img src="icon.png" alt="">LiveTrans</a><nav><a href="index.html#price">价格</a><a href="mailto:tjaol@hotmail.com">联系我们</a></nav></div></header>
-<main class="wrap">
-<section class="hero">
-  <div>
-    <h1>按一下快捷键，<br>英文网页就地变成中文</h1>
-    <p class="lead">LiveTrans 是 Chrome 扩展。译文直接出现在原来的位置，链接照样能点，排版不变。机器译错的句子，还可以让大模型挑出来改正。</p>
-    <p class="actions"><a class="btn" href="https://chromewebstore.google.com/detail/mdjemopkjacaacmjjggefnfpnnhdpkha">免费安装</a> <a class="link" href="#price">看看高级版</a></p>
-    <p class="note">翻译默认在你的电脑上完成，不上传网页内容。需要电脑版 Chrome 138 或更新版本</p>
+<header><div class="wrap"><a class="logo" href="index.html"><img src="icon.png" alt="">LiveTrans</a><nav aria-label="主要栏目"><a href="index.html#how">怎么用</a><a href="index.html#price">价格</a><a href="index.html#faq">常见问题</a></nav><a class="btn sm" href="https://chromewebstore.google.com/detail/mdjemopkjacaacmjjggefnfpnnhdpkha">免费安装</a></div></header>
+<main>
+<section class="hero night">
+  <div class="wrap">
+    <h1>按一下快捷键<span class="hang">，</span><br>英文网页就地变成中文</h1>
+    <p class="lead">LiveTrans 是 Chrome 浏览器的翻译插件。译文直接出现在原来的位置，链接照样能点。<br>译错的句子，还可以让 AI 改正。</p>
+    <p class="actions"><a class="btn big" href="https://chromewebstore.google.com/detail/mdjemopkjacaacmjjggefnfpnnhdpkha">免费安装</a><a class="link" href="#how">看看怎么用</a></p>
+    <p class="note">翻译不用注册 · 默认在你的电脑上完成 · 需要电脑版 Chrome 138 或更新版本</p>
   </div>
-  <figure class="demo" aria-label="翻译效果">
-    <div class="page" id="demo" data-lang="en">
-      <h2 data-en="Keeping houseplants alive in winter" data-zh="让室内植物在冬天保持活力"></h2>
-      <p data-en='Most plants need <a href="#" tabindex="-1">less water</a> once the days get short. Check the soil first: if the top two centimetres are <b>still damp</b>, wait.' data-zh='一旦白天变得短暂，大多数植物都需要<a href="#" tabindex="-1">少水</a>。首先检查土壤：如果顶部的两厘米<b>仍然潮湿</b>，请等待。'></p>
-      <p data-en="Move pots away from radiators, and turn them every week." data-zh="将花盆远离散热器，每周转动它们。"></p>
+  <figure class="stage" id="hero-demo" translate="no">
+    <figcaption>
+      <button type="button" class="keys" id="hero-keys" aria-pressed="false" aria-label="按下 Ctrl、Shift、空格，把示例网页翻译成中文，再按一次变回英文"><kbd data-ctrl>Ctrl</kbd><kbd>Shift</kbd><kbd class="space">空格</kbd></button>
+      <span class="say" id="hero-say">按下这三个键</span>
+    </figcaption>
+    <div class="win" aria-hidden="true">
+      <div class="bar"><span class="tab"><i class="leaf"></i>Houseplants</span><span class="url">plants.example/winter</span><span class="ext"><img src="icon.png" alt="" width="22" height="22"><b>译</b></span></div>
+      <div class="nav"><span class="sw" style="--i:0"><span lang="en">Home</span><span lang="zh-CN">首页</span></span><span class="sw" style="--i:0"><span lang="en">Guides</span><span lang="zh-CN">指南</span></span><span class="sw" style="--i:0"><span lang="en">About us</span><span lang="zh-CN">关于我们</span></span><span class="sw end" style="--i:0"><span lang="en">Sign in</span><span lang="zh-CN">登录</span></span></div>
+      <div class="art">
+        <div>
+          <div class="t1 sw" style="--i:1"><span lang="en">How to care for houseplants in winter</span><span lang="zh-CN">冬天如何照顾室内植物</span></div>
+          <p class="sw" style="--i:2"><span lang="en">Not sure when to water? Read our <u>watering guide</u>.</span><span lang="zh-CN">不知道什么时候浇水？阅读我们的<u>浇水指南</u>。</span></p>
+          <p class="sw" style="--i:3"><span lang="en">Open the curtains during the day to let in more light.</span><span lang="zh-CN">白天打开窗帘，让更多的光线进入。</span></p>
+          <p class="sw" style="--i:4"><span lang="en">Keep the room temperature <b>above 15°C</b> at night.</span><span lang="zh-CN">夜间保持室温<b>高于15°C</b>。</span></p>
+          <div class="t2 sw" style="--i:5"><span lang="en">Why do leaves turn yellow?</span><span lang="zh-CN">为什么叶子会变黄？</span></div>
+          <p class="sw" style="--i:6"><span lang="en">The most common reason is too much water.</span><span lang="zh-CN">最常见的原因是水太多。</span></p>
+          <p class="sw" style="--i:7"><span lang="en">Move the plant to a brighter place and water it less often.</span><span lang="zh-CN">将植物移到更明亮的地方，少浇水。</span></p>
+        </div>
+        <svg class="pic" viewBox="0 12 360 318" preserveAspectRatio="xMidYMid slice" role="presentation">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cbea"/><stop offset="1" stop-color="#f1e9ee"/></linearGradient><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58b583"/><stop offset="1" stop-color="#1f7a50"/></linearGradient></defs>
+  <rect width="360" height="420" fill="#ece8f3"/>
+  <rect x="44" y="34" width="272" height="268" rx="6" fill="#fff"/><rect x="56" y="46" width="248" height="244" fill="url(#sky)"/>
+  <path d="M56 250q60-34 120-10t128-14v64H56z" fill="#fff" opacity=".85"/>
+  <g fill="#fff"><circle cx="86" cy="84" r="4"/><circle cx="128" cy="132" r="3"/><circle cx="104" cy="186" r="4"/><circle cx="230" cy="78" r="3"/><circle cx="276" cy="118" r="4"/><circle cx="252" cy="176" r="3"/><circle cx="158" cy="72" r="3"/><circle cx="286" cy="208" r="3"/></g>
+  <path d="M176 46h8v244h-8zM56 160h248v8H56z" fill="#fff"/>
+  <rect x="24" y="300" width="312" height="16" rx="4" fill="#d9d2e6"/>
+  <g stroke="#1f7a50" stroke-width="5" fill="none" stroke-linecap="round"><path d="M180 250q-4-70-46-104M180 250q2-90 8-140M182 250q8-64 54-88M178 250q-30-34-72-32M184 252q30-26 66-18"/></g>
+  <g fill="url(#lf)"><path d="M140 154c-40-4-58-34-54-62 34 0 60 24 54 62z"/><path d="M188 116c-26-26-20-62 4-82 22 24 22 60-4 82z"/><path d="M232 166c6-38 36-54 64-48-2 34-28 56-64 48z"/><path d="M112 222c-22 16-48 10-62-8 16-20 46-20 62 8z"/><path d="M244 238c18-22 46-22 62-6-14 22-42 26-62 6z"/></g>
+  <path d="M136 250h88l-12 54a10 10 0 0 1-10 8h-44a10 10 0 0 1-10-8z" fill="#cf7350"/><rect x="128" y="240" width="104" height="20" rx="5" fill="#e0886a"/>
+</svg>
+
+      </div>
     </div>
-    <figcaption><button type="button" id="toggle"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>空格</kbd><span id="state">翻译</span></button><span class="note">Chrome 自带翻译的实际结果，点一下试试</span></figcaption>
   </figure>
 </section>
 
-<section id="check">
-  <h2>机器译错的，LLM 校对来改</h2>
-  <p class="intro">网页先由 Chrome 立即翻译，大模型再检查一遍，只修改有错的句子。改过的地方有虚线下划线，悬停能看到原文。</p>
-  <ul class="fixes">
-    <li><span lang="en">She landed the role after a single interview.</span><s>一次采访后，她获得了这个角色。</s><b>只面试了一次，她就拿到了这份工作。</b></li>
-    <li><span lang="en">Rates are up, and buyers are sitting on the fence.</span><s>价格上涨，买家坐在围栏上。</s><b>利率上涨，买家都在观望。</b></li>
-    <li><span lang="en">The court threw out the case on a technicality.</span><s>法院驳回了案件的技术性。</s><b>法院以程序瑕疵为由驳回了此案。</b></li>
-  </ul>
-  <p class="note">划掉的是 Chrome 自带翻译的实际结果，下面是大模型修改后的例子。不同模型的效果会有差别。校对需要你自己的 API 密钥，或本机的 Ollama。</p>
+<section class="paper" id="how">
+  <div class="wrap">
+    <h2>三步就会用</h2>
+    <p class="intro">装好以后，平时它什么都不做，你按了快捷键才开始翻译。</p>
+    <div class="steps">
+      <ol class="cards">
+        <li>
+          <div class="mini" id="step1" translate="no"><div class="sheet s1 ok" aria-hidden="true">
+            <div class="pg setup"><b>下载英语 → 中文的翻译模型</b><small>约 100 MB，只需要下载一次</small>
+              <span class="get">同意并下载</span><span class="prog"><i></i></span><span class="fin"><svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>可以用了</span></div>
+            <div class="pg shop"><div class="mb">Chrome 应用商店</div><img src="icon.png" alt="" width="52" height="52"><b>LiveTrans 网页翻译</b><span class="get add">添加至 Chrome</span></div>
+            <svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 11.2-6.3.7 3.6 6.6-2.9 1.5-3.5-6.7L5 20.6z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg></div></div>
+          <h3><span class="nb">装上，</span><span class="nb">下载一次翻译模型</span></h3>
+          <p>装好后会自动打开一个页面，点“同意并下载”。约 100 MB，要能连上 Google 的服务器，可能要等几分钟。</p>
+        </li>
+        <li>
+          <div class="mini" id="step2" translate="no"><div class="sheet s2 zh" aria-hidden="true">
+            <div class="pg one"><div class="mb">plants.example/winter</div><p class="sw" style="--i:0"><span lang="en">Not sure when to water? Read our <u>watering guide</u>.</span><span lang="zh-CN">不知道什么时候浇水？阅读我们的<u>浇水指南</u>。</span></p><p class="sw" style="--i:1"><span lang="en">Open the curtains during the day to let in more light.</span><span lang="zh-CN">白天打开窗帘，让更多的光线进入。</span></p></div>
+            <div class="pg two"><div class="mb">plants.example/watering</div><div class="t2 sw" style="--i:0"><span lang="en">When to water your plants</span><span lang="zh-CN">何时给植物浇水</span></div><p class="sw" style="--i:1"><span lang="en">Leaves often turn yellow when you water too much.</span><span lang="zh-CN">当你浇水太多时，叶子通常会变黄。</span></p></div>
+            <span class="tinykeys"><kbd data-ctrl>Ctrl</kbd><kbd>Shift</kbd><kbd>空格</kbd></span><svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 11.2-6.3.7 3.6 6.6-2.9 1.5-3.5-6.7L5 20.6z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg></div></div>
+          <h3><span class="nb">按 <kbd data-ctrl>Ctrl</kbd> <kbd>Shift</kbd> <kbd>空格</kbd></span></h3>
+          <p>整页变成中文，在这个标签页里接着打开的网页也会翻译。再按一次，变回英文，后面的网页也不再翻译。</p>
+        </li>
+        <li>
+          <div class="mini" id="step3" translate="no"><div class="sheet s3 picked tipped" aria-hidden="true">
+            <div class="mb">plants.example/winter</div><p lang="en"><span class="pick">Wipe the leaves with a damp cloth once a month.</span></p>
+            <span class="tip"><small>译文</small>每月用湿布擦拭叶子一次。</span>
+            <span class="tinykeys"><kbd data-ctrl>Ctrl</kbd></span><svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 11.2-6.3.7 3.6 6.6-2.9 1.5-3.5-6.7L5 20.6z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg></div></div>
+          <h3><span class="nb">选中一句，</span><span class="nb">按 <kbd data-ctrl>Ctrl</kbd></span></h3>
+          <p>只想看一句时用。按一下就松开，译文显示在旁边，网页保持英文。</p>
+        </li>
+      </ol>
+    </div>
+    <ul class="tips">
+      <li><b>快捷键没反应？</b>安装之前就打开的网页，要先刷新一次。还不行，就点浏览器右上角的 LiveTrans 图标，再点“翻译本页”。</li>
+      <li><b>用 Mac？</b>按的是 Control 键，不是 Command。整页翻译的快捷键可以在 LiveTrans 的设置里改。</li>
+    </ul>
+    <p class="note">首屏和这三步里的译文都是扩展实际翻出来的，速度是示意。</p>
+  </div>
 </section>
 
-<section>
-  <h2>怎么用</h2>
-  <ol class="steps">
-    <li><b>装上扩展。</b>第一次使用时，点一下按钮下载翻译模型，约 100 MB。安装之前就打开的网页，请先刷新一次。</li>
-    <li><b>打开一个英文网页，按 Ctrl+Shift+空格。</b>整页变成中文；之后在这个标签页里打开的网页也会翻译。再按一次，变回原文并停止。Mac 上是 Control+Shift+空格。</li>
-    <li><b>只想看一句？</b>选中它，单按一下 Ctrl。</li>
-    <li><b>想让译文更准？</b>在设置里填上 API 密钥，开启 LLM 校对。每天 30 句免费。</li>
-  </ol>
+<section class="night" id="check">
+  <div class="wrap split">
+    <div>
+      <h2><span class="nb">Chrome 译错的句子，</span><span class="nb">让 AI 来改</span></h2>
+      <p class="intro">Chrome 翻得快，但会译错。开启“LLM 校对”以后，AI 大模型会再检查一遍，改掉它认为有错的句子。</p>
+      <ul class="ticks">
+        <li>改过的句子有虚线下划线，鼠标停上去能看到原文</li>
+        <li>用你自己选的 AI 服务：智谱（有免费模型）、DeepSeek、通义千问等，设置页里有每一步的说明</li>
+        <li>平时是关着的。每天免费检查 30 句，没改的也算</li>
+      </ul>
+    </div>
+    <figure class="llm" id="llm-demo" translate="no">
+      <ol>
+        <li class="row done"><span class="src" lang="en">She landed the role after a single interview.</span><del class="line bad"><i>Chrome</i><span>一次采访后，她获得了这个角色。</span></del><ins class="line good"><i>AI</i><span class="wait">检查中…</span><span class="hd">只面试了一次，她就拿到了这份工作。</span></ins></li>
+        <li class="row done"><span class="src" lang="en">Rates are up, and buyers are sitting on the fence.</span><del class="line bad"><i>Chrome</i><span>价格上涨，买家坐在围栏上。</span></del><ins class="line good"><i>AI</i><span class="wait">检查中…</span><span class="hd">利率上涨，买家都在观望。</span></ins></li>
+        <li class="row fine done"><span class="src" lang="en">The project was put on the back burner.</span><span class="line bad"><i>Chrome</i><span>该项目被搁置了。</span></span><span class="line good"><i>AI</i><span class="wait">检查中…</span><span class="hd">没有错，不改</span></span></li>
+        <li class="row done"><span class="src" lang="en">The court threw out the case on a technicality.</span><del class="line bad"><i>Chrome</i><span>法院驳回了案件的技术性。</span></del><ins class="line good"><i>AI</i><span class="wait">检查中…</span><span class="hd">法院以程序瑕疵为由驳回了此案。</span></ins></li>
+      </ol>
+      <figcaption>Chrome 的译文是实际结果。AI 的是修改示例，不是某个模型的实测结果，不同模型会有差别。AI 也会改错，所以保留了原文供对照。</figcaption>
+    </figure>
+  </div>
 </section>
 
-<section id="price">
-  <h2>价格</h2>
-  <div class="tablewrap"><table class="plans">
-    <thead><tr><th></th><th>免费版</th><th>高级版<span class="price">£5.99</span><span class="note">一次买断，不是订阅</span></th></tr></thead>
-    <tbody>
-      <tr class="pro"><th>LLM 校对<small>让大模型挑出译错的句子并改正，需要你自己的 API 密钥或本机 Ollama</small></th><td>每天 30 句</td><td>不限</td></tr>
-      <tr><th>整页翻译、选中翻译</th><td>不限</td><td>不限</td></tr>
-      <tr><th>保留链接、加粗和代码</th><td>有</td><td>有</td></tr>
-      <tr><th>不翻译的词、网站黑名单</th><td>有</td><td>有</td></tr>
-      <tr class="pro"><th>自动翻译<small>打开英文网页就翻译，不用按快捷键</small></th><td>无</td><td>有</td></tr>
-      <tr class="pro"><th>术语表<small>指定专业词汇的译法</small></th><td>5 条</td><td>不限</td></tr>
-    </tbody>
-  </table></div>
-  <p class="actions"><a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NuoJdvFq2txLp5M1qtu6?quantity=1">购买高级版</a> <span class="note">付款后，激活码会发到你的邮箱，可用于 3 台设备。14 天内可<a href="refund.html">全额退款</a>。</span></p>
-  <p class="need"><b>购买前请确认：</b>LLM 校对要用你自己的 API 密钥或本机的 Ollama，£5.99 不含大模型的费用。可以先用每天 30 句的免费额度试试。</p>
+<section class="night deep">
+  <div class="wrap split flip">
+    <div>
+      <h2><span class="nb">代码不翻译，</span><span class="nb">链接照样能点</span></h2>
+      <p class="intro">看英文文档时，命令可以直接复制。</p>
+      <ul class="ticks">
+        <li>链接、加粗和代码都留在原来的位置</li>
+        <li>产品名被翻错了？加进“不翻译的词”，以后都保留英文</li>
+        <li>专业词汇可以在术语表里指定译法</li>
+      </ul>
+    </div>
+    <figure class="stage small" id="docs-demo" translate="no">
+      <div class="win zh lit" aria-hidden="true">
+        <div class="bar"><span class="url">docs.example/tidemark</span><span class="ext"><img src="icon.png" alt="" width="20" height="20"><b>译</b></span></div>
+        <div class="art one-col">
+          <div class="t1 sw" style="--i:0"><span lang="en">Get started with <em>Tidemark</em></span><span lang="zh-CN">开始使用 <em>Tidemark</em></span></div>
+          <p class="sw" style="--i:1"><span lang="en">Run <code>tidemark init</code> in the folder that you want to back up. <em>Tidemark</em> saves its settings in <code>tidemark.json</code>.</span><span lang="zh-CN">在要备份的文件夹中运行 <code>tidemark init</code>。<em>Tidemark</em> 将其设置保存在 <code>tidemark.json</code> 中。</span></p>
+          <pre>$ tidemark init
+$ tidemark run --daily</pre>
+          <p class="sw" style="--i:2"><span lang="en">If a backup fails, read the <u>troubleshooting guide</u> or ask a question in the forum.</span><span lang="zh-CN">如果备份失败，请阅读<u>故障排除指南</u>或在论坛中提问。</span></p>
+        </div>
+      </div>
+      <span class="tinykeys" aria-hidden="true"><kbd data-ctrl>Ctrl</kbd><kbd>Shift</kbd><kbd>空格</kbd></span>
+    </figure>
+  </div>
 </section>
 
-<section class="faq">
-  <h2>常见问题</h2>
-  <details><summary>我的网页内容会发到哪里？</summary><p>默认哪里也不去，由 Chrome 内置的翻译模型在你的电脑上处理。只有你自己开启 LLM 校对后，句子才会发送到你选择的那个服务，句子里出现的术语和不翻译的词也会一起发送。详见<a href="privacy.html">隐私政策</a>。</p></details>
-  <details><summary>高级版包含大模型的费用吗？</summary><p>不包含。LLM 校对用的是你自己的 API 密钥，费用由那个服务向你收取。用本机的 Ollama 则没有这笔费用。</p></details>
-  <details><summary>换电脑怎么办？</summary><p>在旧电脑的 LiveTrans 设置里点“释放此设备”，再到新电脑输入同一个激活码。旧电脑已经不能用了，就发邮件给我们。</p></details>
-  <details><summary>能翻译哪些内容？</summary><p>目前只支持把英文网页翻译成简体中文，不支持 PDF 和图片里的文字。嵌在网页里的其他网站的内容、输入框里的灰色提示和一部分按钮会留着英文。</p></details>
-  <details><summary>为什么我的电脑不能翻译？</summary><p>扩展依靠 Chrome 自带的翻译功能，需要电脑版 Chrome 138 或更新版本。请先用免费版试一试，确认可用再购买。</p></details>
+<section class="night glow">
+  <div class="wrap">
+    <h2><span class="nb">默认情况下，</span><span class="nb">网页内容不离开你的电脑</span></h2>
+    <div class="pair">
+      <div><h3>平时：只在本机翻译</h3><p>翻译用的是 Chrome 自带的模型，在你的电脑上运行，网页文字不上传。我们没有服务器，也不知道你看了什么。</p></div>
+      <div><h3>开启 LLM 校对以后</h3><p>要检查的句子会从你的浏览器直接发给你选的 AI 服务，不经过我们。用装在自己电脑上的 Ollama，内容就不离开电脑。</p></div>
+    </div>
+    <p class="note"><a href="privacy.html">看完整的隐私政策</a></p>
+  </div>
 </section>
 
-<section class="en" lang="en">
-  <h2>In English</h2>
-  <p>LiveTrans is a Chrome extension that translates English web pages into Simplified Chinese in place, using Chrome's built-in on-device translation. Install it from the Chrome Web Store. The free version has unlimited page translation, LLM checks of 30 sentences a day and 5 glossary entries. The paid version costs <b>£5.99 once</b>. It adds unlimited LLM checks with your own API key, automatic translation and an unlimited glossary. The licence key is sent by email and works on up to 3 devices. PDF files are not supported. There is a full refund within 14 days.</p>
+<section class="paper" id="price">
+  <div class="wrap">
+    <h2><span class="nb">免费用，</span><span class="nb">或者一次买断</span></h2>
+    <p class="intro">整页翻译和选中翻译，免费版也不限次数。</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>免费版</h3><p class="price hd">£0</p>
+        <ul class="ticks"><li>整页翻译、选中翻译不限次数</li><li>保留链接、加粗和代码</li><li>不翻译的词、网站黑名单</li><li>LLM 校对（让 AI 改正译错的句子）每天检查 30 句</li><li>术语表 5 条</li></ul>
+        <a class="btn line" href="https://chromewebstore.google.com/detail/mdjemopkjacaacmjjggefnfpnnhdpkha">免费安装</a>
+      </div>
+      <div class="plan pro">
+        <h3>高级版</h3><p class="price hd">£5.99<small>一次买断，不是订阅</small></p>
+        <p class="plus">免费版的全部功能，另外：</p>
+        <ul class="ticks"><li><b>LLM 校对不限句数</b></li><li><b>自动翻译</b>：打开英文网页就翻译，不用按快捷键</li><li><b>术语表不限条数</b></li></ul>
+        <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NuoJdvFq2txLp5M1qtu6?quantity=1">购买高级版</a>
+        <p class="soon">付款通道正在开通，暂时还不能付款，请先用免费版。</p>
+        <p class="note">付款由 Dodo Payments 处理，激活码发到你的邮箱。可用于 3 台设备，每个浏览器、每个 Chrome 用户各算一台。14 天内可<a href="refund.html">全额退款</a>。</p>
+      </div>
+    </div>
+    <div class="need"><b>购买前请确认</b>
+      <ul><li>LLM 校对要用你自己的 AI 服务密钥（API 密钥），或装在本机的 Ollama。£5.99 不含 AI 服务的费用。</li><li>高级版大约每 7 天联网确认一次激活码。连续 30 天左右连不上，高级功能会暂停，连上后恢复。</li><li>请先装免费版，确认在你的电脑上能用。</li></ul></div>
+  </div>
+</section>
+
+<section class="paper" id="faq">
+  <div class="wrap faq">
+    <h2>常见问题</h2>
+    <div>
+      <details><summary>Chrome 右键也能翻译网页，为什么还要装它？</summary><p>如果右键翻译已经够用，就不用装。LiveTrans 的不同是：选中一句，按一下 Ctrl，就能只看那一句；按快捷键，随时在中英文之间切换；代码和你指定的产品名不翻译；译错的句子可以让 AI 改。</p></details>
+      <details><summary>我的网页内容会发到哪里？</summary><p>默认不会发到任何地方，由 Chrome 内置的翻译模型在你的电脑上处理。只有你自己开启 LLM 校对后，句子才会发送到你选择的那个服务，句子里出现的术语和不翻译的词也会一起发送。详见<a href="privacy.html">隐私政策</a>。</p></details>
+      <details><summary>API 密钥是什么？要另外花钱吗？</summary><p>它是一串字符，AI 服务靠它认出你。到你选的服务那里注册就能拿到，设置页里有每一步的说明。费用由那个服务向你收取，高级版的价格里不包含。有的服务有免费模型，例如智谱。懂电脑的用户也可以用 Ollama，在自己的电脑上运行，没有这笔费用。</p></details>
+      <details><summary>换电脑怎么办？</summary><p>卸载扩展或换电脑之前，先在 LiveTrans 设置里点“释放此设备”，再到新电脑输入同一个激活码。旧电脑已经不能用了，就发邮件给我们。</p></details>
+      <details><summary>能翻译哪些内容？</summary><p>目前只支持把英文网页翻译成简体中文，不支持 PDF 和图片里的文字。嵌在网页里的其他网站的内容、输入框里的灰色提示和一部分按钮仍然是英文。</p></details>
+      <details><summary>为什么我的电脑不能翻译？</summary><p>扩展依靠 Chrome 自带的翻译功能，需要电脑版 Chrome 138 或更新版本，手机上不能用。下载翻译模型时，要能连上 Google 的服务器。硬盘空间不够，或者公司关掉了 Chrome 的翻译功能，也用不了。请先用免费版试一试，确认可用再购买。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="night last">
+  <div class="wrap">
+    <h2><span class="nb">找一个英文网页，</span><span class="nb">按一下试试</span></h2>
+    <p class="actions"><a class="btn big" href="https://chromewebstore.google.com/detail/mdjemopkjacaacmjjggefnfpnnhdpkha">免费安装</a></p>
+    <div class="en" lang="en">
+      <h3>In English</h3>
+      <p>LiveTrans is a Chrome extension that translates English web pages into Simplified Chinese in place, using Chrome's built-in on-device translation. Install it from the Chrome Web Store. The free version has unlimited page translation, LLM checks of 30 sentences a day and 5 glossary entries. The paid version costs <b>£5.99 once</b>. It adds unlimited LLM checks with your own API key, automatic translation and an unlimited glossary. The licence key is sent by email and works on up to 3 devices. It is checked online about every 7 days. PDF files are not supported. There is a full refund within 14 days.</p>
+    </div>
+  </div>
 </section>
 
 </main>
 <footer><div class="wrap"><a href="terms.html">服务条款 Terms</a><a href="privacy.html">隐私政策 Privacy</a><a href="refund.html">退款政策 Refunds</a><a href="mailto:tjaol@hotmail.com">联系我们 Contact</a>
 <p class="who">卖家：Yi Wang，32C Rosemont Rd, Ealing Acton, London W3 9LY, United Kingdom。LiveTrans 是独立开发的扩展，与 Google 没有关联。Chrome 是 Google LLC 的商标。</p></div></footer>
-<script src="demo.js"></script>
+<script src="demo.js" defer></script>
 </body>
 </html>
